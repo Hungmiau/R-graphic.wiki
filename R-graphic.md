@@ -1,2 +1,4 @@
 Welcome to the R-graphic- wiki!
-# Base grapgic
+#1.Base Graphic
+## [Home](https://github.com/Hungmiau/R-graphic-/projects/1)
+
