@@ -1,3 +1,3 @@
 Welcome to the R-graphic wiki!
-# Base Graphic
+# Base Graphic System
 # Lattice System
