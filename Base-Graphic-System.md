@@ -1,6 +1,6 @@
 Welcome to the R-graphic- wiki!
-#1.Standard plot 
-简单的plot函数操作
+#Standard plot 
+1.简单的plot函数操作
 ```{r}
 N <- 10^2
 x1 <- rnorm(N) 
@@ -19,6 +19,7 @@ plot(x2 ~ x1) # 和上图一样 只是利用方程式的形式
 methods(plot) #展示所有可能的plot的method 取决于当前空间所加载的包 
 
 ```
+2.标题 图例 注释等
 
 
 
