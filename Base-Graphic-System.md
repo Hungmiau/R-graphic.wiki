@@ -67,6 +67,8 @@ plot(x1, type = "s", main = "stair steps", ylab = "", xlab = "")#阶梯型的
 plot(x1, type = "S", main = "other steps", ylab = "", xlab = "")#感觉和上一条除头尾没太大区别
 #plot(x1, type = "n", main = "none", ylab = "", xlab = "") #只画出坐标轴
 ```
+![点击查看](http://ww1.sinaimg.cn/mw1024/69217018gw1f985c6qsyzj215o0m8gpi.jpg)
+
 
 
 
