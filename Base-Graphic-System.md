@@ -121,6 +121,98 @@ rgb(red,green,blue) 默认这三个参数范围为0~1，但也可以设置`max `
 `col2rgb()`，`col2hex()` 可以把颜色转化成对应的rgb表示和hex(十六进制）表示。
 
 `col2grey()`，`col2gray()`则可以把颜色转化为灰色尺度。
+##1.7 点
+```{r}
+plot(x1, type = "p", pch = 0)
+plot(x1, type = "p", pch = 10)
+plot(x1, type = "p", pch = 25)
+plot(x1, type = "p", pch = "a")
+plot(x1, type = "p", pch = "*")
+plot(x1[1:26], type = "p", pch = 0:25)
+plot(x1[1:26], type = "p", pch = letters)
+```
+这里的`pch`是控制点的形状，数值范围在0~25，可接收字符变量。既可以是单个变量，也可以是向量。
+```{r}
+plot(x1, pch = 0) # 绘制x1散点图 
+points(x2, pch = 1, col = "red") # 在现有的图形基础上添加x2
+```
+##1.8线
+```{r}
+x1<-runif(50)
+plot(x1, type = "l", lty = "blank")
+plot(x1, type = "l", lty = "solid")
+plot(x1, type = "l", lty = "dashed")
+plot(x1, type = "l", lty = "dotted")
+plot(x1, type = "l", lty = "dotdash")
+plot(x1, type = "l", lty = "longdash")
+plot(x1, type = "l", lty = "twodash")
+```
+`lty`参数改变线的形状
+
+同`points()`一样，`lines()`可以在现有的图形里添加线。
+```{r}
+lines(x2, type = "l", lty = "dashed", col = "red")
+```
+`abline()`添加特殊线
+```{r}
+plot(x1, type = "l", lty = "solid")
+abline(h= -3, lty = "dashed", col = "gray") ##水平 h 
+abline(v = 0, lty = "dashed", col = "gray") ##垂直 v
+abline(a = -3 , b = .06, lty = "dotted", col = "red") ##回归线 a截距 b斜率
+```
+##1.9 盒子
+我们画的图都是大多数时候是封在盒子里的，但是也可以通过`bty`参数改变box type。（不过我不怎么常用）
+```{r}
+plot(x1, bty = "o") # the default
+plot(x1, bty = "n") # no box
+plot(x1, bty = "l")
+plot(x1, bty = "7")
+plot(x1, bty = "u")
+plot(x1, bty = "c")
+plot(x1, bty = "]")
+```
+##1.10 网格
+`grid()`函数可以在现有的图上添加网格线。
+```{r}
+x1<-1:100
+plot(x1)
+grid()
+abline(v=(seq(0,100,5)), col="lightgray", lty="dotted")
+abline(h=(seq(0,100,5)), col="lightgray", lty="dotted")
+```
+**注意**，虽然`grid`函数里自带`nx` `ny` 参数可以设置网格的层数，但是无法明确分界线的位置。所以另一种替代办法是用`abline()`函数明确网格线的位置。
+##1.11 箭头和连线
+```{r}
+arrows(x1, y1, x2, y2, col = 1,angle=30)
+segments(x1, y1, x2, y2)
+```
+x1,y1是起始点坐标，x2,y2是终止点坐标，angle是箭**头**的角度
+##1.12 多边形
+```{r}
+x <- c(1:9, 8:1)
+y<-c(rep(5,9),rep(8,8))
+polygon(x, y, col = "orange", lty = 2, lwd = 2, border = "red")
+```
+默认是按照逆时针顺序填充颜色？
+##1.13其他图形
+`calibrate`包里的`circle()`函数
+`matplot()`同时画多列数据
+```{r}
+N <- 100
+x1 <- rnorm(N)
+x2 <- rnorm(N) + x1 + 1
+y <- 1 + x1 + x2 + rnorm(N)
+mydat <- data.frame(y,x1,x2)
+matplot(mydat[,1],mydat[,2:3], pch = 1:2)
+```
+`curve()`可以绘制给定表达式的函数曲线图
+##1.14 par() 图形参数
+`？par()`可以看到完整的支持改变的图形参数。
+上述一些图形代码已经展示了一部分`par()`参数。
+
+
+
+
 
 
 
