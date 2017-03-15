@@ -1,7 +1,10 @@
-#Use R!Lattice
+# Use R!Lattice
+
 (为什么我要学lattice呢...最近看到一个openair包就是用lattice系统的。鉴于里面的图例已经很符合要求了，但是要定制化修改还是要学习啊！)
-##序言
-###1.简介
+
+## 序言
+
+### 1.简介
 lattice是啥？
 >lattice包着重于展现**多元变量**的统计图形。
 基于S语言的Trellis（网格）发展起来的。
@@ -19,8 +22,8 @@ lattice的优势在哪呢？
     densityplot(~ gcsescore, data = Chem97, groups = score, plot.points = FALSE, 
     auto.key = list(space = "right", title = "score")) 
     plot(tp2, split = c(1, 2, 1, 2), newpage = FALSE) 
-##第一章 基础部分
-###2.一篇lattice技术概览
+## 第一章 基础部分
+### 2.一篇lattice技术概览
 虽然有些东西很技术化了，新接触lattice的也可以选择适当跳过一些部分。不过大概浏览了解一下咯。
 
 严格说来，trellis的高级函数都是通用（generic）函数，涉及到method什么的，暂时还不太清楚呢。。
